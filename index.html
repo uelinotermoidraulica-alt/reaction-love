@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Meet & React</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hero">
+      <div class="brand">
+        <div class="logo-dot">+</div>
+        <div>
+          <h1>Meet & React</h1>
+          <p>Solo persone reali entro 300 metri.</p>
+        </div>
+      </div>
+      <button id="loginBtn" class="ghost">Accedi</button>
+    </header>
+
+    <main id="view" class="content"></main>
+
+    <nav class="bottom-nav">
+      <button class="nav active" data-page="vicini"><span>📍</span><small>Vicini</small></button>
+      <button class="nav" data-page="sticker"><span>🎁</span><small>Sticker</small></button>
+      <button class="nav" data-page="chat"><span>⌨️</span><small>Chat</small></button>
+      <button class="nav" data-page="profilo"><span>👤</span><small>Profilo</small></button>
+      <button class="nav" data-page="tris"><span>☰</span><small>Tris</small></button>
+    </nav>
+  </div>
+
+  <template id="tpl-vicini">
+    <section class="card">
+      <h2>Persone vicine</h2>
+      <p>Attiva il GPS e completa il profilo per apparire entro 300 metri.</p>
+      <button id="gpsBtn" class="primary">Aggiorna posizione GPS</button>
+      <div id="gpsStatus" class="status"></div>
+    </section>
+
+    <section class="card profile-warning">
+      <h3>Profilo non completo</h3>
+      <p>Servono foto, nome, età e passioni.</p>
+      <button class="secondary go-profile">Completa profilo</button>
+    </section>
+
+    <section class="grid" id="nearbyList"></section>
+  </template>
+
+  <template id="tpl-sticker">
+    <section class="card">
+      <h2>Sticker</h2>
+      <p>Invia una reazione veloce alle persone vicine.</p>
+      <div class="stickers">
+        <button data-sticker="Caffè insieme?">☕ Caffè insieme?</button>
+        <button data-sticker="Drink?">🍹 Drink?</button>
+        <button data-sticker="Sei tanta roba">🔥 Sei tanta roba</button>
+        <button data-sticker="Che culo!">🍑 Che culo!</button>
+        <button data-sticker="Bacetti?">🍋 Bacetti?</button>
+        <button data-sticker="Motel?">🧹 Motel?</button>
+        <button data-sticker="Che pere!">🍐 Che pere!</button>
+      </div>
+    </section>
+  </template>
+
+  <template id="tpl-chat">
+    <section class="card">
+      <h2>Chat</h2>
+      <p>La chat si attiva dopo uno scambio reale o dopo la sfida a tris.</p>
+      <div class="empty">Nessuna conversazione attiva.</div>
+    </section>
+  </template>
+
+  <template id="tpl-profilo">
+    <section class="card">
+      <h2>Profilo</h2>
+      <label>Foto profilo<input id="photoInput" type="file" accept="image/*"></label>
+      <div id="photoPreview" class="photo-preview">👤</div>
+      <label>Nome<input id="nameInput" placeholder="Il tuo nome"></label>
+      <label>Età<input id="ageInput" type="number" min="18" placeholder="Età"></label>
+      <label>Bio<textarea id="bioInput" placeholder="Due righe su di te"></textarea></label>
+      <label>Interessi<input id="interestsInput" placeholder="caffè, trekking, musica..."></label>
+      <button id="saveProfile" class="primary">Salva profilo</button>
+      <div id="profileStatus" class="status"></div>
+    </section>
+  </template>
+
+  <template id="tpl-tris">
+    <section class="card">
+      <h2>Gioco del tris</h2>
+      <p>Se qualcuno rifiuta la chat, si può giocare: chi perde deve presentarsi.</p>
+      <div id="board" class="board"></div>
+      <button id="resetGame" class="secondary">Ricomincia</button>
+      <div id="gameStatus" class="status"></div>
+    </section>
+  </template>
+
+  <script src="firebase-config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
